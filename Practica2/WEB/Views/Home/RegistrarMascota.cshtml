@@ -1,0 +1,64 @@
+﻿@model MascotaModel
+
+@{
+    Layout = "_Layout";
+}
+
+<div class="row h-100">
+    <div class="col-lg-6 col-12">
+        <div id="auth-left">
+            <h1 class="auth-title">Registrar Mascota</h1>
+            <p class="auth-subtitle mb-5">Ingresa la informacion solicitada.</p>
+
+            <form id="RegistrarMascota" asp-action="RegistrarMascota" asp-controller="Home" method="Post">
+
+                @if (ViewBag.Mensaje != null)
+                {
+                    <div class="alert alert-danger alert-dismissible show fade text-center mb-1">
+                        @ViewBag.Mensaje
+                    </div>
+                }
+
+                <div class="form-group position-relative has-icon-left mb-4">
+                    <input asp-for="Nombre" type="text" class="form-control form-control-xl" placeholder="Nombre">
+                    <div class="form-control-icon"></div>
+                </div>
+
+                <div class="form-group position-relative has-icon-left mb-4">
+                    <input asp-for="Especie" type="text" class="form-control form-control-xl" placeholder="Especie">
+                    <div class="form-control-icon"></div>
+                </div>
+                <div class="form-group position-relative has-icon-left mb-4">
+                    <input asp-for="Raza" type="text" class="form-control form-control-xl" placeholder="Raza">
+                    <div class="form-control-icon"></div>
+                </div>
+
+                <div class="form-group position-relative has-icon-left mb-4">
+                    <input asp-for="Peso" type="number" class="form-control form-control-xl" placeholder="Peso">
+                    <div class="form-control-icon"></div>
+                </div>
+
+                <div class="form-group position-relative has-icon-left mb-4">
+                    <select asp-for="IdCliente" class="form-control form-control-xl">
+                        <option value="">Seleccione un cliente</option>
+
+                        @foreach (var item in ViewBag.Clientes)
+                        {
+                            <option value="@item.IdCliente">@item.Nombre</option>
+                        }
+                    </select>
+
+                    <div class="form-control-icon"></div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block btn-lg shadow-lg mt-1">Registrar</button>
+            </form>
+        </div>
+    </div>
+</div>
+<div class="col-lg-6 d-none d-lg-block">
+    <div id="auth-right">
+    </div>
+</div>
+
+<script src="~/js/RegistrarMascota.js" asp-append-version="true"></script>
